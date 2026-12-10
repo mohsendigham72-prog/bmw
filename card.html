@@ -42,7 +42,7 @@ C.forEach(function(x){for(var y=x.a;y<=x.b;y++)years[y]=1});
 var yl=Object.keys(years).map(Number).sort(function(a,b){return b-a});
 yl.forEach(function(y){var o=document.createElement("option");o.value=y;o.textContent=y;ys.appendChild(o)});
 function render(){
- var v=q.value.toLowerCase().replace(/[^0-9a-z ]/g," ").trim(),t=v?v.split(/ +/):[],yr=ys.value,r=[],i,j;
+ var v=q.value.toLowerCase().replace(/[^0-9a-z ]/g," ").trim(),t=v?v.split(/ +/):[],yr=ys.value,r=[],i,j,ay=yr?+yr:0;
  for(i=0;i<C.length;i++){
   var x=C[i];
   if(yr&&!(x.a<=+yr&&+yr<=x.b))continue;
@@ -53,13 +53,14 @@ function render(){
    else if(nm.indexOf(w)<0&&String(x.y).indexOf(w)<0){ok=0;break}
   }
   if(ok)r.push(x);
+  for(j=0;j<t.length;j++){if(/^[0-9]{4}$/.test(t[j]))ay=+t[j]}
  }
  out.innerHTML="";
  if(!r.length){cnt.textContent="";if(v||yr)out.innerHTML='<div class="empty">مفيش عربية بالبحث ده</div>';return}
  cnt.textContent=r.length+" عربية";
  var h="";
  for(i=0;i<r.length;i++){var c=r[i];
-  var yy=c.a===c.b?String(c.y):c.a+" - "+c.b;
+  var yy=(ay&&c.a<=ay&&ay<=c.b)?ay:c.y;
   h+='<div class="card"><div class="nm">'+c.n+' <span class="yr">'+yy+'</span></div><div class="sp">'+
     '<span>Power <b>'+(c.hp?c.hp+" hp":"-")+'</b></span>'+
     '<span>Torque <b>'+(c.nm?c.nm+" N.m":"-")+'</b></span>'+
